@@ -3,7 +3,11 @@ const router = express.Router();
 
 // ROUTES
 router.get("/", (req, res) => {
-  res.send("hello");
+  const locals = {
+    title: "NodeJs Blog",
+    description: "Simple Blog Created With NodeJs, Express & MongoDb.",
+  };
+  res.render("index", { locals });
 });
 
 module.exports = router;
