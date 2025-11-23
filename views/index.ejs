@@ -1,6 +1,6 @@
 <div class="author">
   <h1 class="author__heading">Hi, I am Mohamed.</h1>
-  <p class="author__body">Web Developer and content creator.</p>
+  <p class="author__body">Full Stack Developer.</p>
 </div>
 
 <img
@@ -15,12 +15,20 @@
   <h2 class="articles__heading">Latest Posts</h2>
 
   <ul class="article-ul">
+    <% data.forEach(post => { %>
+
     <li>
-      <a href="#">
-        <span>Post Title</span>
-        <span class="article-list__date">Date</span>
+      <a href="/post/<%= post._id %>">
+        <span><%= post.title %></span>
+        <span class="article-list__date"
+          ><%= post.createdAt.toDateString() %></span
+        >
       </a>
     </li>
+    <% }) %>
   </ul>
-  <a href="#" class="pagaination">&lt; View Older Posts</a>
+  <% if (nextPage !== null) { %>
+
+  <a href="/?page=<%= nextPage %>" class="pagaination">&lt; View Older Posts</a>
+  <% } %>
 </section>
