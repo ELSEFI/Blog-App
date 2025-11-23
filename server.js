@@ -1,12 +1,16 @@
 require("dotenv").config();
 const express = require("express");
 const expressLayout = require("express-ejs-layouts");
+const connectDB = require("./app/config/db");
 // ===ROUTES===
 const mainRoute = require("./app/routes/main");
 // ===ROUTES===
 
 const app = express();
 const port = 5000 || process.env.PORT;
+
+// CONNECT TO DATABASE
+connectDB();
 
 app.use(express.static("public"));
 // TEMPLATING ENGINE
