@@ -31,6 +31,43 @@ router.get("/", async (req, res) => {
   }
 });
 
+router.get("/post/:id", async (req, res) => {
+  try {
+    let slug = req.params.id;
+    const data = await Post.findById({ _id: slug });
+    const locals = {
+      title: data.title,
+      description: "Simple Blog Created With NodeJs, Express & MongoDb.",
+    };
+    res.render("post", { locals, data });
+  } catch (error) {
+    console.error(error);
+  }
+});
+
+router.post("/search", async (req, res) => {
+  try {
+    const locals = {
+      title: "Search",
+      description: "Simple Blog Created With NodeJs, Express & MongoDb.",
+    };
+
+    let { searchTerm } = req.body;
+    const searchNoSpecialChar = searchTerm.replace(/[^a-zA-Z0-9]/g, "");
+    const data = await Post.find({
+      $or: [
+        {
+          title: { $regex: new RegExp(searchNoSpecialChar, "i") },
+          body: { $regex: new RegExp(searchNoSpecialChar, "i") },
+        },
+      ],
+    });
+    res.render("search", { locals, data });
+  } catch (error) {
+    console.error(error);
+  }
+});
+
 // function insertPostData() {
 //   Post.insertMany([
 //     {
